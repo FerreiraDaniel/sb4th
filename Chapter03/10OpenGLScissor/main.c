@@ -1,8 +1,13 @@
 #define GL_SILENCE_DEPRECATION
 
 #include <stdio.h>
+#if defined(__APPLE__)
+#include <GLUT/glut.h>
+#include <OpenGL/gl.h>
+#else
 #include <GL/freeglut.h>
 #include <GL/gl.h>
+#endif
 #include <math.h>
 
 // Define a constant for the value of PI

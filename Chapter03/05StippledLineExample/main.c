@@ -1,7 +1,12 @@
 #define GL_SILENCE_DEPRECATION
 
+#if defined(__APPLE__)
+#include <GLUT/glut.h>
+#include <OpenGL/gl.h>
+#else
 #include <GL/freeglut.h>
 #include <GL/gl.h>
+#endif
 #include <math.h>
 
 //Define a constant for the value of PI
@@ -19,7 +24,7 @@ void RenderScene(void)
 {
     GLfloat y;  //Storage for verying y coordinate
     GLint factor = 1;   // Stippling factor
-    GLushort pattern = 0x55555;
+    GLushort pattern = 0x5555;
 
 
     // Clear the window with current clearing color
