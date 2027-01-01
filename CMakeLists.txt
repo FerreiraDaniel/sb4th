@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.16)
+
+project(OpenGLSuperBible4thExamples LANGUAGES C)
+
+find_package(OpenGL REQUIRED)
+find_package(GLUT REQUIRED)
+
+function(add_sb4th_example target source)
+    add_executable(${target} ${source})
+    target_link_libraries(${target} PRIVATE OpenGL::GL GLUT::GLUT)
+    set_target_properties(${target} PROPERTIES C_STANDARD 99 C_STANDARD_REQUIRED YES)
+
+    if(UNIX AND NOT APPLE)
+        target_link_libraries(${target} PRIVATE m)
+    endif()
+endfunction()
+
+add_sb4th_example(gl_rect Chapter02/01GLRect/main.c)
+add_sb4th_example(bounce Chapter02/02Bounce/main.c)
+add_sb4th_example(points_example Chapter03/01PointsExample/main.c)
+add_sb4th_example(points_size_example Chapter03/02PointsSizeExample/main.c)
+add_sb4th_example(lines_example Chapter03/03LinesExample/main.c)
+add_sb4th_example(line_strips_example Chapter03/04LineStripsExample/main.c)
+add_sb4th_example(line_stippled_example Chapter03/05StippledLineExample/main.c)
+add_sb4th_example(triangle_culling_example Chapter03/06TriangleCullingExample/main.c)
+add_sb4th_example(polygon_stippling Chapter03/07PolygonStipping/main.c)
+add_sb4th_example(solid_and_outlined_star Chapter03/08SolidAndOutlinedStar/main.c)
+add_sb4th_example(opengl_single_buffered Chapter03/09OpenGLSingleBuffered/main.c)
+add_sb4th_example(opengl_scissor Chapter03/10OpenGLScissor/main.c)
+add_sb4th_example(stencil_test Chapter03/11OpenGLStencilTest/main.c)

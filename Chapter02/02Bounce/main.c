@@ -1,12 +1,17 @@
 #define GL_SILENCE_DEPRECATION
 
+#if defined(__APPLE__)
+#include <GLUT/glut.h>
+#include <OpenGL/gl.h>
+#else
 #include <GL/freeglut.h>
 #include <GL/gl.h>
+#endif
 #include <stdio.h>
 
 // Initial square position and size
 GLfloat x1 = 0.0f;
-GLfloat y1 = 0.0f;
+GLfloat yPosition = 0.0f;
 GLfloat rsize = 25;
 
 // Step size in x and y directions
@@ -29,7 +34,7 @@ void RenderScene(void)
     glColor3f(1.0f, 0.0f, 0.0f);
 
     // Draw a filled rectangle with current color
-    glRectf(x1, y1, x1 + rsize, y1 - rsize);
+    glRectf(x1, yPosition, x1 + rsize, yPosition - rsize);
 
     // Flush drawing commands and swap
     glutSwapBuffers();
@@ -43,12 +48,12 @@ void TimerFunction(int value)
         xstep = -xstep;
 
     // Reverse direction when you reach top or botton edge
-    if (y1 > windowHeight || y1 < -windowHeight + rsize)
+    if (yPosition > windowHeight || yPosition < -windowHeight + rsize)
         ystep = -ystep;
 
     // Actually move the square
     x1 += xstep;
-    y1 += ystep;
+    yPosition += ystep;
 
     // Check bounds. This is in case the window is made
     // smaller while the rectangle is bouncing and the
@@ -59,10 +64,10 @@ void TimerFunction(int value)
     else if (x1 < -(windowWidth + xstep))
         x1 = -windowWidth - 1;
 
-    if (y1 > (windowHeight + ystep))
-        y1 = windowHeight - 1;
-    else if (y1 < -(windowHeight - rsize + ystep))
-        y1 = -windowHeight + rsize - 1;
+    if (yPosition > (windowHeight + ystep))
+        yPosition = windowHeight - 1;
+    else if (yPosition < -(windowHeight - rsize + ystep))
+        yPosition = -windowHeight + rsize - 1;
 
     // Redraw the scene with new coordinates
     glutPostRedisplay();
